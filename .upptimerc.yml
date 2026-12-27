@@ -1,31 +1,29 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# Upptime: uptime monitor and status page for Settlequill.
+# Docs: https://upptime.js.org/docs/configuration
+owner: aanthonytomas
+repo: settlequill-status
+
+# Every 30 minutes, not every 5: the API runs on Render's free plan, which sleeps
+# after 15 idle minutes and has 750 instance-hours a month shared by two services.
+# Checking every 5 minutes would keep it awake around the clock.
+workflowSchedule:
+  uptime: "*/30 * * * *"
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Settlequill API
+    url: https://api.settlequill.anthonytomas.com/healthz
+    expectedStatusCodes:
+      - 200
+    # A cold start after sleep can take up to about a minute.
+    maxResponseTime: 60000
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.settlequill.anthonytomas.com
+  name: Settlequill Status
+  introTitle: "**Settlequill** status"
+  introMessage: Live uptime and response time of the Settlequill API, checked every 30 minutes. The API runs on a free plan that sleeps when idle, so the first check after a quiet period shows a slower cold start. [Source on GitHub](https://github.com/aanthonytomas/settlequill)
   navbar:
     - title: Status
       href: /
     - title: GitHub
       href: https://github.com/$OWNER/$REPO
-
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
